@@ -1,16 +1,11 @@
 import { spawn } from 'node:child_process';
 
-const isWindows = process.platform === 'win32';
-const npxCmd = isWindows ? 'npx.cmd' : 'npx';
-
-const server = spawn('node', ['server/index.js'], {
+const server = spawn(process.execPath, ['server/index.js'], {
   stdio: 'inherit',
-  shell: isWindows,
 });
 
-const client = spawn(npxCmd, ['vite'], {
+const client = spawn(process.execPath, ['node_modules/vite/bin/vite.js'], {
   stdio: 'inherit',
-  shell: isWindows,
 });
 
 function shutdown() {
