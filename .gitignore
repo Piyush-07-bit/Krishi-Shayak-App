@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Production build & TS cache
+dist/
+tsconfig.tsbuildinfo
+
+# Environment variables
+.env
+
+# Runtime local uploads & database
+server/uploads/*
+server/data/db.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
